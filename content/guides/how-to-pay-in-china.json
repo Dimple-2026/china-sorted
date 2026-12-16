@@ -1,0 +1,25 @@
+{
+  "slug": "how-to-pay-in-china",
+  "title": "How to Pay in China as a Foreigner (2026 Guide)",
+  "title_zh": "外国人在中国怎么付款（2026指南）",
+  "excerpt": "China is nearly cashless. Here's how to get Alipay and WeChat Pay working with a foreign card before you land, including fees and limits.",
+  "date": "2026-12-16",
+  "read_time": 7,
+  "updated": "2026-12-01",
+  "faq": [
+    {"q": "Can I use my foreign credit card in China?", "a": "Yes. Both Alipay and WeChat Pay let you bind Visa, Mastercard, American Express, JCB, Diners Club and Discover cards. You do not need a Chinese bank account."},
+    {"q": "What's the fee for paying with a foreign card?", "a": "Transactions under ¥200 have no platform fee. Above ¥200, Alipay and WeChat Pay charge about 3%, shown before you confirm. Your bank may add its own foreign transaction fee."},
+    {"q": "What are the spending limits?", "a": "After passport verification, the cap is US$5,000 per transaction and US$50,000 per year. Without verification you're limited to US$2,000 per year."},
+    {"q": "Should I set up payments before or after I arrive?", "a": "Before. You need a stable connection and SMS access to your home number for verification codes — much easier at home than in an airport."},
+    {"q": "Do I still need cash in China?", "a": "Carry ¥300–500 as backup for small vendors, temples or when your phone dies, but most daily spending can go through your phone."}
+  ],
+  "body": [
+    "China is one of the most cashless places on earth. Street vendors, taxis, temples and fruit stalls all take QR codes. The good news: as a foreign visitor in 2026, you don't need a Chinese bank account. Alipay and WeChat Pay both accept foreign cards directly.",
+    "The single best piece of advice: set both apps up at home, before you fly. Verification needs SMS codes from your home number, and doing it at the airport with jet lag and no reliable data connection is exactly where people get stuck.",
+    "Start with Alipay. Its English interface is far better, the card-binding flow is designed for tourists, and it has translation, transit codes and a Didi taxi mini-programme built in. Alipay supports Visa, Mastercard, Amex, JCB, Diners Club and Discover cards.",
+    "Register with your own mobile number, add your card, and complete passport identity verification — usually instant, occasionally up to 24 hours. Make sure the name on your card matches your passport exactly. Then tell your bank you're travelling, so your first transaction isn't declined as suspicious.",
+    "One detail that changes how you spend: transactions under ¥200 carry no platform fee, while anything above ¥200 is charged a 3% service fee, shown before you confirm. For big purchases, a physical Visa or Mastercard at a hotel or department store often works out cheaper.",
+    "WeChat Pay is worth installing as a backup — not least because you'll use WeChat to message hotels, guides and new friends. Some cards that bind fine on Alipay occasionally fail on WeChat Pay, so set up both and carry one physical card plus a little cash.",
+    "A note on fees: the 3% applies to the platform side only; your issuing bank may add its own foreign transaction fee. Cards with no foreign transaction fee are worth prioritising if you have more than one."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "phrasebook",
+  "title": "Phrase Card",
+  "title_zh": "中文短句卡",
+  "icon": "🗣️",
+  "summary": "Tap any phrase to hear it aloud, then show the Chinese text to staff. Built for real situations.",
+  "summary_zh": "点一下就能听发音，也能把中文给店员看。按真实场景分类。",
+  "updated": "2026-12-01",
+  "categories": [
+    {
+      "name": "Paying",
+      "phrases": [
+        {"en": "How much is it?", "zh": "多少钱？", "pinyin": "Duōshǎo qián?"},
+        {"en": "Can I pay by card?", "zh": "可以刷卡吗？", "pinyin": "Kěyǐ shuā kǎ ma?"},
+        {"en": "I'd like to pay with Alipay.", "zh": "我想用支付宝付款。", "pinyin": "Wǒ xiǎng yòng Zhīfùbǎo fùkuǎn."},
+        {"en": "Can you scan my payment code?", "zh": "可以扫我的付款码吗？", "pinyin": "Kěyǐ sǎo wǒ de fùkuǎn mǎ ma?"}
+      ]
+    },
+    {
+      "name": "Eating",
+      "phrases": [
+        {"en": "A table for one, please.", "zh": "一位，谢谢。", "pinyin": "Yī wèi, xièxie."},
+        {"en": "Not too spicy, please.", "zh": "不要太辣，谢谢。", "pinyin": "Bú yào tài là, xièxie."},
+        {"en": "I'm allergic to peanuts.", "zh": "我对花生过敏。", "pinyin": "Wǒ duì huāshēng guòmǐn."},
+        {"en": "No coriander, please.", "zh": "不要香菜，谢谢。", "pinyin": "Bú yào xiāngcài, xièxie."},
+        {"en": "The bill, please.", "zh": "买单，谢谢。", "pinyin": "Mǎidān, xièxie."}
+      ]
+    },
+    {
+      "name": "Getting around",
+      "phrases": [
+        {"en": "Where is the subway station?", "zh": "地铁站在哪里？", "pinyin": "Dìtiě zhàn zài nǎlǐ?"},
+        {"en": "Take me to this address.", "zh": "请带我去这个地址。", "pinyin": "Qǐng dài wǒ qù zhège dìzhǐ."},
+        {"en": "Please turn on the meter.", "zh": "请打表。", "pinyin": "Qǐng dǎ biǎo."},
+        {"en": "Is it walking distance?", "zh": "走路能到吗？", "pinyin": "Zǒu lù néng dào ma?"}
+      ]
+    },
+    {
+      "name": "Emergency",
+      "phrases": [
+        {"en": "I need a doctor.", "zh": "我需要看医生。", "pinyin": "Wǒ xūyào kàn yīshēng."},
+        {"en": "Please call an ambulance.", "zh": "请叫救护车。", "pinyin": "Qǐng jiào jiùhùchē."},
+        {"en": "I've lost my passport.", "zh": "我的护照丢了。", "pinyin": "Wǒ de hùzhào diū le."},
+        {"en": "Can you help me?", "zh": "你能帮我吗？", "pinyin": "Nǐ néng bāng wǒ ma?"}
+      ]
+    }
+  ]
+}

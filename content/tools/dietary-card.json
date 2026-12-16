@@ -1,0 +1,22 @@
+{
+  "id": "dietary-card",
+  "title": "Dietary Card",
+  "title_zh": "饮食禁忌卡",
+  "icon": "🥢",
+  "summary": "Build a printable card in Chinese explaining your allergies or diet to restaurant staff.",
+  "summary_zh": "生成一张中文卡片，把你的过敏或忌口清楚地告诉餐厅。",
+  "updated": "2026-12-01",
+  "intro": "Show this card to the staff. Food allergies are not always understood in China, so be specific and repeat your request.",
+  "options": [
+    {"id": "vegetarian", "zh": "我是素食者，请不要放肉和肉汤。", "en": "I'm vegetarian. No meat or meat broth, please."},
+    {"id": "vegan", "zh": "我吃纯素，请不要放任何动物成分、蛋和奶。", "en": "I'm vegan. No animal products, eggs or dairy, please."},
+    {"id": "halal", "zh": "我吃清真食品，请不要放猪肉和猪油。", "en": "I eat halal. No pork or lard, please."},
+    {"id": "peanut", "zh": "我对花生严重过敏，请不要放花生和花生油。", "en": "I have a severe peanut allergy. No peanuts or peanut oil, please."},
+    {"id": "seafood", "zh": "我对海鲜过敏，请不要放虾、蟹和贝类。", "en": "I'm allergic to seafood. No shrimp, crab or shellfish, please."},
+    {"id": "dairy", "zh": "我对牛奶过敏，请不要放奶制品。", "en": "I'm allergic to milk. No dairy products, please."},
+    {"id": "gluten", "zh": "我不能吃麸质，请不要放小麦和面条。", "en": "I can't eat gluten. No wheat or noodles, please."},
+    {"id": "no_coriander", "zh": "请不要放香菜。", "en": "No coriander, please."}
+  ],
+  "header": "我的饮食说明 / My Dietary Needs",
+  "footer": "谢谢！/ Thank you!"
+}

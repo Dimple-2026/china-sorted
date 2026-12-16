@@ -1,0 +1,32 @@
+{
+  "id": "payment-setup",
+  "title": "Payment Setup",
+  "title_zh": "支付准备",
+  "icon": "💳",
+  "summary": "An interactive checklist to get Alipay and WeChat Pay working with your foreign card before you fly.",
+  "summary_zh": "出发前照着清单，把境外银行卡绑到支付宝和微信支付。",
+  "updated": "2026-12-01",
+  "cards_supported": ["Visa", "Mastercard", "American Express", "JCB", "Diners Club", "Discover", "UnionPay International"],
+  "fees": {
+    "under_200_cny": "No platform fee on transactions under ¥200",
+    "over_200_cny": "3% platform fee on transactions over ¥200 (shown before you pay)",
+    "verified_limits": "With passport verification: up to US$5,000 per transaction, US$50,000 per year",
+    "unverified_limits": "Without verification: US$2,000 per year total"
+  },
+  "alipay_steps": [
+    "Download Alipay from the App Store or Google Play before you travel (no VPN needed).",
+    "Register with your home mobile number — you must be able to receive SMS codes.",
+    "Set the app language to English in your profile.",
+    "Add a Visa, Mastercard, Amex, JCB, Diners or Discover card. Credit cards work more reliably than debit.",
+    "Complete passport identity verification (usually instant, sometimes up to 24 hours).",
+    "Tell your bank you're travelling to China so the first transaction isn't blocked as fraud."
+  ],
+  "wechat_steps": [
+    "Install WeChat before you travel and register with your home number.",
+    "Go to Me → Services → Wallet → Bank Cards → Add a Bank Card.",
+    "Add an international card (Visa, Mastercard, Amex, JCB, Diners, Discover, UnionPay).",
+    "Set a 6-digit payment password when prompted.",
+    "Note: some cards that work on Alipay may fail on WeChat Pay — keep both apps as backup."
+  ],
+  "backup": ["Carry one physical card (Visa/Mastercard) for hotels and big stores", "Bring ¥300–500 cash as emergency backup", "Bind two different cards if you can"]
+}

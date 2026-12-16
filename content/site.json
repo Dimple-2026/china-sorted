@@ -1,0 +1,14 @@
+{
+  "name_en": "China Sorted",
+  "name_zh": "中国通关",
+  "lang": "en",
+  "url": "https://tools.inframechina.com",
+  "description": "The practical toolkit for getting into and getting around China — visa-free rules, payments, budgets, translation cards and phrasebook, built for first-time visitors.",
+  "tagline_en": "Everything you need to know before you land.",
+  "author": "China Sorted",
+  "nav": [
+    {"label": "Tools", "href": "/tools/"},
+    {"label": "Guides", "href": "/guides/"},
+    {"label": "About", "href": "/about/"}
+  ]
+}

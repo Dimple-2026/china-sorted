@@ -1,0 +1,24 @@
+{
+  "slug": "first-time-china-checklist",
+  "title": "The First-Timer's China Checklist: What to Do Before You Fly",
+  "title_zh": "首次来华清单：出发前要做的几件事",
+  "excerpt": "Visa, payments, connectivity, apps and offline backups — the practical to-dos that make a first China trip smooth.",
+  "date": "2026-12-16",
+  "read_time": 6,
+  "updated": "2026-12-01",
+  "faq": [
+    {"q": "What apps do I need before going to China?", "a": "Alipay or WeChat Pay for payments, a translation app with offline Chinese, a maps app, and Didi for taxis. Set them up and test them at home."},
+    {"q": "Will Google, WhatsApp and Instagram work in China?", "a": "No — most Western services are blocked. Download an eSIM or roaming plan before you arrive and consider a VPN set up before travel if you need those services."},
+    {"q": "Do I need a VPN for China?", "a": "Only if you need access to blocked Western services. Your core travel apps (maps, payments, translation) should be set up to work without it."},
+    {"q": "Can I use my phone number in China?", "a": "Your home number works for SMS verification while roaming. Keep roaming enabled so you can receive bank and app codes."}
+  ],
+  "body": [
+    "A first trip to China is much smoother if you handle a handful of things before you leave home. None of them are difficult — they just can't easily be fixed once you've landed.",
+    "First, sort out entry. Check whether you qualify for the 240-hour visa-free transit (57 countries as of 2026), or whether you need a tourist visa. If you're going visa-free, make sure your onward ticket to a third country is confirmed and printable.",
+    "Second, set up payments. Install Alipay and WeChat Pay at home, bind a foreign card on each, and complete passport verification. Test a small transaction if you can. Tell your bank you're travelling so they don't block the first charge.",
+    "Third, handle connectivity. Most Western services — Google, WhatsApp, Instagram, X — don't work in mainland China. Arrange an eSIM or roaming plan before you arrive and install a translation app with offline Chinese. If you rely on those services, set up a VPN before travel; it generally won't work to sign up once you're inside.",
+    "Fourth, install your travel apps: a maps app, a translation app, Didi for taxis, and the Alipay transit code for metro and buses. Test that you can log in to each." ,
+    "Fifth, prepare offline backups. Screenshot your hotel address in Chinese, save your passport photo and visa/onward tickets offline, and carry a little cash. Drop screenshots of key phrases from our Phrase Card tool into your phone's favourites.",
+    "Do these five things and the biggest source of first-timer stress — payments, connectivity and language — disappears. What's left is the good part: the food, the cities, and the sheer scale of the place."
+  ]
+}

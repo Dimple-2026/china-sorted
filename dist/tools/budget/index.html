@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budget Calculator — China Sorted</title>
+<meta name="description" content="Estimate what a few days in China will actually cost, by city tier and travel style.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Budget Calculator — China Sorted">
+<meta property="og:description" content="Estimate what a few days in China will actually cost, by city tier and travel style.">
+<meta property="og:url" content="https://tools.inframechina.com/tools/budget/">
+
+<link rel="canonical" href="https://tools.inframechina.com/tools/budget/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+<link rel="stylesheet" href="/static/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Budget Calculator", "description": "Estimate what a few days in China will actually cost, by city tier and travel style.", "applicationCategory": "TravelApplication", "operatingSystem": "Web browser", "inLanguage": "en", "url": "https://tools.inframechina.com/tools/budget/"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/">
+    <span class="brand-en">China Sorted</span>
+    <span class="brand-zh">中国通关</span>
+  </a>
+  <nav class="site-nav"><a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="page-head"><div class="tool-big-icon">🧮</div><h1>Budget Calculator</h1><div class="zh">预算计算器</div><p>按城市级别和旅行方式，估算在中国几天大概要花多少钱。</p></div>
+  <div class="tool-panel">
+  <div class="form-row two">
+    <div><label>City type</label><select id="budget-tier"></select></div>
+    <div><label>Travel style</label><select id="budget-style"></select></div>
+  </div>
+  <div class="form-row two">
+    <div><label>Number of days</label><input type="number" id="budget-days" value="7" min="1" max="60"></div>
+    <div><label>Travellers</label><input type="number" id="budget-people" value="1" min="1" max="10"></div>
+  </div>
+  <button class="btn" id="budget-check">Estimate my budget</button>
+  <div id="budget-result" class="result" aria-live="polite"></div>
+  <p class="tool-note" id="budget-note"></p>
+</div>
+  <div class="source-line">Data last verified 2026-12-01 · <a href="#" target="_blank" rel="noopener">Official source</a></div>
+</div></main>
+<script id="tool-data" type="application/json">{"id": "budget", "title": "Budget Calculator", "title_zh": "预算计算器", "icon": "🧮", "summary": "Estimate what a few days in China will actually cost, by city tier and travel style.", "summary_zh": "按城市级别和旅行方式，估算在中国几天大概要花多少钱。", "updated": "2026-12-01", "note": "Rough estimates in CNY per person per day. Actual costs vary by season and booking lead time. Excludes international flights.", "tiers": {"major": {"label": "Major city (Beijing, Shanghai, Shenzhen)", "hotel": 450, "hostel": 180, "food": 150, "transport": 40, "entry": 80}, "second": {"label": "Second-tier (Chengdu, Xi'an, Hangzhou, Chongqing)", "hotel": 320, "hostel": 130, "food": 110, "transport": 30, "entry": 60}, "small": {"label": "Smaller city / town (Dali, Jingdezhen, Guilin)", "hotel": 220, "hostel": 90, "food": 85, "transport": 20, "entry": 50}}, "styles": {"frugal": {"label": "Frugal", "hotel_key": "hostel", "food_mult": 0.7, "entry_mult": 0.5}, "comfort": {"label": "Comfort", "hotel_key": "hotel", "food_mult": 1.0, "entry_mult": 1.0}, "splurge": {"label": "Splurge", "hotel_key": "hotel", "food_mult": 1.8, "entry_mult": 1.5}}}</script>
+<footer class="site-footer"><div class="wrap">
+  <div>
+    <div class="brand-en">China Sorted</div>
+    <div class="brand-zh-sm">中国通关</div>
+  </div>
+  <div class="footer-links"><a href="/tools/">Tools</a><a href="/guides/">Guides</a><a href="/about/">About</a></div>
+  <div class="footer-note">The practical toolkit for getting into and getting around China — visa-free rules, payments, budgets, translation cards and phrasebook, built for first-time visitors.<br>Policy data verified 2026-12-01. Always confirm with official sources before travel.<br>&copy; 2026 China Sorted.</div>
+</div></footer>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

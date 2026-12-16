@@ -1,0 +1,20 @@
+{
+  "id": "budget",
+  "title": "Budget Calculator",
+  "title_zh": "预算计算器",
+  "icon": "🧮",
+  "summary": "Estimate what a few days in China will actually cost, by city tier and travel style.",
+  "summary_zh": "按城市级别和旅行方式，估算在中国几天大概要花多少钱。",
+  "updated": "2026-12-01",
+  "note": "Rough estimates in CNY per person per day. Actual costs vary by season and booking lead time. Excludes international flights.",
+  "tiers": {
+    "major": {"label": "Major city (Beijing, Shanghai, Shenzhen)", "hotel": 450, "hostel": 180, "food": 150, "transport": 40, "entry": 80},
+    "second": {"label": "Second-tier (Chengdu, Xi'an, Hangzhou, Chongqing)", "hotel": 320, "hostel": 130, "food": 110, "transport": 30, "entry": 60},
+    "small": {"label": "Smaller city / town (Dali, Jingdezhen, Guilin)", "hotel": 220, "hostel": 90, "food": 85, "transport": 20, "entry": 50}
+  },
+  "styles": {
+    "frugal": {"label": "Frugal", "hotel_key": "hostel", "food_mult": 0.7, "entry_mult": 0.5},
+    "comfort": {"label": "Comfort", "hotel_key": "hotel", "food_mult": 1.0, "entry_mult": 1.0},
+    "splurge": {"label": "Splurge", "hotel_key": "hotel", "food_mult": 1.8, "entry_mult": 1.5}
+  }
+}
