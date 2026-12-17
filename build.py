@@ -365,6 +365,14 @@ def main():
     os.makedirs(DIST, exist_ok=True)
     if os.path.exists(STATIC):
         copy_static(STATIC, os.path.join(DIST, "static"))
+    # Owner-verification files (e.g. googleXXXX.html) dropped into
+    # content/verification/ are copied to the site root on every build.
+    verify_dir = os.path.join(CONTENT, "verification")
+    if os.path.isdir(verify_dir):
+        for name in sorted(os.listdir(verify_dir)):
+            src = os.path.join(verify_dir, name)
+            if os.path.isfile(src) and not name.startswith("."):
+                shutil.copy2(src, os.path.join(DIST, name))
     write("index.html", build_home())
     write("tools/index.html", build_tools_index())
     write("guides/index.html", build_guides_index())
