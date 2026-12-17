@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-17",
+  "scene": "At a restaurant",
+  "scene_zh": "餐馆点餐",
+  "zh": "可以扫码点餐吗？",
+  "pinyin": "Kěyǐ sǎomǎ diǎncān ma?",
+  "en": "Can I order by scanning the QR code?",
+  "tip": "Most tables carry a small QR code on a tent card or stuck near the corner. Scan it with WeChat or Alipay and the menu opens inside the app: pick dishes, set the spice level, and pay without ever needing to catch a waiter's eye. If you would rather not, just ask for a paper menu.",
+  "tip_zh": "桌上一般有个点餐二维码，用微信或支付宝扫一下，菜单就在手机里：选菜、选辣度、直接付款，不用等服务员。不想用手机的话，问一句要纸质菜单就行。"
+}

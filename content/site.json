@@ -9,6 +9,7 @@
   "nav": [
     {"label": "Tools", "href": "/tools/"},
     {"label": "Guides", "href": "/guides/"},
+    {"label": "Daily", "href": "/daily/"},
     {"label": "About", "href": "/about/"}
   ]
 }

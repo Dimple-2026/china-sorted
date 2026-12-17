@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, "content")
 TOOLS = os.path.join(CONTENT, "tools")
 GUIDES = os.path.join(CONTENT, "guides")
+DAILY = os.path.join(CONTENT, "daily")
 STATIC = os.path.join(ROOT, "static")
 DIST = os.path.join(ROOT, "dist")
 
@@ -20,10 +21,18 @@ def load_json(path):
 def e(s):
     return html.escape(str(s), quote=True)
 
+def load_dir(path):
+    """Load every JSON in a content subdirectory; tolerate a missing directory."""
+    if not os.path.isdir(path):
+        return []
+    return [load_json(os.path.join(path, fn)) for fn in sorted(os.listdir(path)) if fn.endswith(".json")]
+
 site = load_json(os.path.join(CONTENT, "site.json"))
-tools = [load_json(os.path.join(TOOLS, fn)) for fn in sorted(os.listdir(TOOLS)) if fn.endswith(".json")]
-guides = [load_json(os.path.join(GUIDES, fn)) for fn in sorted(os.listdir(GUIDES)) if fn.endswith(".json")]
+tools = load_dir(TOOLS)
+guides = load_dir(GUIDES)
 guides.sort(key=lambda g: g.get("date", ""), reverse=True)
+daily = load_dir(DAILY)
+daily.sort(key=lambda d: d.get("date", ""), reverse=True)
 BASE = site["url"].rstrip("/")
 
 def header():
@@ -95,6 +104,34 @@ def guide_card(g):
   <p>{e(g["excerpt"])}</p>
 </a>'''
 
+# ---------- daily tip ----------
+def daily_feature():
+    """One 'Today's Sorted' block for the home page, driven by the newest daily JSON."""
+    if not daily:
+        return ""
+    d = daily[0]
+    tip_zh = f'<p class="daily-tip-zh">{e(d["tip_zh"])}</p>' if d.get("tip_zh") else ""
+    return f'''<section class="section daily-section"><div class="wrap">
+  <div class="section-head"><h2>Today's Sorted</h2><span class="zh">今日一句</span><a href="/daily/">All daily tips →</a></div>
+  <div class="daily-feature">
+    <div class="daily-meta">{e(d["date"])} · {e(d["scene"])} · {e(d["scene_zh"])}</div>
+    <div class="daily-zh">{e(d["zh"])}</div>
+    <div class="daily-pinyin">{e(d["pinyin"])}</div>
+    <div class="daily-en">{e(d["en"])}</div>
+    <p class="daily-tip">{e(d["tip"])}</p>
+    {tip_zh}
+  </div>
+</div></section>'''
+
+def daily_item(d):
+    return f'''<article class="daily-item">
+  <div class="daily-date">{e(d["date"])} · {e(d["scene"])} · {e(d["scene_zh"])}</div>
+  <div class="daily-item-zh">{e(d["zh"])}</div>
+  <div class="daily-item-pinyin">{e(d["pinyin"])}</div>
+  <div class="daily-item-en">{e(d["en"])}</div>
+  <p>{e(d["tip"])}</p>
+</article>'''
+
 # ---------- home ----------
 def build_home():
     tool_cards = "".join(tool_card(t) for t in tools)
@@ -112,6 +149,8 @@ def build_home():
   <p class="hero-sub">{e(site["tagline_en"])} Visa rules, payments, budgets and the exact Chinese words to use — in tools you can actually use, not articles you have to dig through.</p>
   <a class="hero-btn" href="#tools">Explore the tools ↓</a>
 </div></section>
+
+{daily_feature()}
 
 <section class="section" id="tools"><div class="wrap">
   <div class="section-head"><h2>The Tools</h2><span class="zh">实用工具</span></div>
@@ -261,6 +300,15 @@ def build_guide(g):
 </article></main>'''
     return page(g["title"], g["excerpt"], body, combined, BASE + "/guides/" + g["slug"] + "/")
 
+# ---------- daily archive ----------
+def build_daily_index():
+    items = "".join(daily_item(d) for d in daily)
+    body = f'''<main><div class="wrap">
+  <div class="page-head"><h1>Daily Tips</h1><div class="zh">今日一句</div><p>One small, useful thing about China every day — a Chinese line you can actually show someone, plus the context that makes it work.</p></div>
+  <div class="daily-list">{items}</div>
+</div></main>'''
+    return page("Daily China tips", "A new practical Chinese phrase and everyday tip for visitors to China, every day.", body)
+
 # ---------- about ----------
 def build_about():
     intro = "China Sorted is a small, practical toolkit for people visiting China for the first time."
@@ -280,14 +328,14 @@ def build_about():
 
 # ---------- sitemap / robots ----------
 def build_sitemap():
-    last = max([g["date"] for g in guides] + [t.get("updated", "") for t in tools])
+    last = max([g["date"] for g in guides] + [t.get("updated", "") for t in tools] + [d["date"] for d in daily])
     urls = [(BASE + "/", last, "1.0")]
     for t in tools:
         urls.append((BASE + "/tools/" + t["id"] + "/", t.get("updated", last), "0.8"))
     for g in guides:
         urls.append((BASE + "/guides/" + g["slug"] + "/", g.get("updated", g["date"]), "0.7"))
-    for href in ["/tools/", "/guides/", "/about/"]:
-        urls.append((BASE + href, last, "0.5"))
+    for n in site["nav"]:
+        urls.append((BASE + n["href"], last, "0.5"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, d, pri in urls:
         lines.append(f"  <url><loc>{e(loc)}</loc><lastmod>{d}</lastmod><priority>{pri}</priority></url>")
@@ -320,6 +368,7 @@ def main():
     write("index.html", build_home())
     write("tools/index.html", build_tools_index())
     write("guides/index.html", build_guides_index())
+    write("daily/index.html", build_daily_index())
     write("about/index.html", build_about())
     for t in tools:
         write(f'tools/{t["id"]}/index.html', build_tool(t))
@@ -327,7 +376,7 @@ def main():
         write(f'guides/{g["slug"]}/index.html', build_guide(g))
     write("sitemap.xml", build_sitemap())
     write("robots.txt", build_robots())
-    print(f"Built {len(tools)} tools + {len(guides)} guides -> {DIST}")
+    print(f"Built {len(tools)} tools + {len(guides)} guides + {len(daily)} daily tips -> {DIST}")
 
 if __name__ == "__main__":
     main()
