@@ -175,7 +175,7 @@ def build_tools_index():
   <div class="page-head"><h1>Tools</h1><div class="zh">实用工具</div><p>Five small tools that solve the five biggest first-timer headaches: entry, payment, budget, language and food.</p></div>
   <div class="tool-grid">{cards}</div>
 </div></main>'''
-    return page("China travel tools", "Visa checker, payment setup, budget calculator, phrase card and dietary card for China travel.", body)
+    return page("China travel tools", "Visa checker, payment setup, budget calculator, phrase card and dietary card for China travel.", body, canonical=BASE + "/tools/")
 
 # ---------- individual tool ----------
 def tool_body(t):
@@ -257,7 +257,7 @@ def build_guides_index():
   <div class="page-head"><h1>Guides</h1><div class="zh">出行指南</div><p>Clear, current answers to the questions every first-time visitor to China has.</p></div>
   <div class="guide-grid">{cards}</div>
 </div></main>'''
-    return page("China travel guides", "Practical, up-to-date guides for first-time visitors to China.", body)
+    return page("China travel guides", "Practical, up-to-date guides for first-time visitors to China.", body, canonical=BASE + "/guides/")
 
 # ---------- individual guide ----------
 def build_guide(g):
@@ -307,7 +307,7 @@ def build_daily_index():
   <div class="page-head"><h1>Daily Tips</h1><div class="zh">今日一句</div><p>One small, useful thing about China every day — a Chinese line you can actually show someone, plus the context that makes it work.</p></div>
   <div class="daily-list">{items}</div>
 </div></main>'''
-    return page("Daily China tips", "A new practical Chinese phrase and everyday tip for visitors to China, every day.", body)
+    return page("Daily China tips", "A new practical Chinese phrase and everyday tip for visitors to China, every day.", body, canonical=BASE + "/daily/")
 
 # ---------- about ----------
 def build_about():
@@ -324,7 +324,7 @@ def build_about():
     <p>China Sorted is the practical companion to Frame China — our editorial window into everyday life in China. Sort the logistics here, then head to Frame China to see what you're going to.</p>
   </div>
 </div></main>'''
-    return page("About", intro, body)
+    return page("About", intro, body, canonical=BASE + "/about/")
 
 # ---------- sitemap / robots ----------
 def build_sitemap():
