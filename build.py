@@ -34,6 +34,8 @@ guides.sort(key=lambda g: g.get("date", ""), reverse=True)
 daily = load_dir(DAILY)
 daily.sort(key=lambda d: d.get("date", ""), reverse=True)
 BASE = site["url"].rstrip("/")
+# Sister site: the editorial window into everyday China. Linked from every page.
+SISTER = "https://www.inframechina.com"
 
 def header():
     nav = "".join(f'<a href="{e(n["href"])}">{e(n["label"])}</a>' for n in site["nav"])
@@ -52,7 +54,7 @@ def footer():
     <div class="brand-en">{e(site["name_en"])}</div>
     <div class="brand-zh-sm">{e(site["name_zh"])}</div>
   </div>
-  <div class="footer-links">{links}</div>
+  <div class="footer-links">{links}<a href="{e(SISTER)}/">Frame China ↗</a></div>
   <div class="footer-note">{e(site["description"])}<br>Policy data verified {e(max(t.get("updated","") for t in tools))}. Always confirm with official sources before travel.<br>&copy; {datetime.now().year} {e(site["author"])}.</div>
 </div></footer>'''
 
@@ -104,6 +106,27 @@ def guide_card(g):
   <p>{e(g["excerpt"])}</p>
 </a>'''
 
+def sister_block(heading, zh, line, cta="See everyday China on Frame China →"):
+    """Small cross-site nudge toward the editorial sister site."""
+    return f'''<section class="section" style="background:var(--paper-deep)"><div class="wrap">
+  <div class="section-head"><h2>{e(heading)}</h2><span class="zh">{e(zh)}</span></div>
+  <p style="max-width:660px;line-height:1.8">{e(line)}</p>
+  <p style="margin-top:18px"><a class="hero-btn" href="{e(SISTER)}/">{e(cta)}</a></p>
+</div></section>'''
+
+def related_block(tool_cards="", guide_cards="", heading="Keep sorting"):
+    """Reusable internal-link block so no page is a dead end."""
+    if not tool_cards and not guide_cards:
+        return ""
+    out = f'''<section class="section" style="background:var(--paper-deep)"><div class="wrap">
+  <div class="section-head"><h2>{e(heading)}</h2><span class="zh">继续用</span><a href="/tools/">All tools →</a></div>'''
+    if guide_cards:
+        out += f'<div class="guide-grid">{guide_cards}</div>'
+    if tool_cards:
+        out += f'<div class="tool-grid" style="margin-top:20px">{tool_cards}</div>'
+    out += '</div></section>'
+    return out
+
 # ---------- daily tip ----------
 def daily_feature():
     """One 'Today's Sorted' block for the home page, driven by the newest daily JSON."""
@@ -120,6 +143,7 @@ def daily_feature():
     <div class="daily-en">{e(d["en"])}</div>
     <p class="daily-tip">{e(d["tip"])}</p>
     {tip_zh}
+    <p style="margin-top:18px"><a class="hero-btn" href="/daily/{e(d["date"])}/">Show this phrase →</a></p>
   </div>
 </div></section>'''
 
@@ -130,6 +154,7 @@ def daily_item(d):
   <div class="daily-item-pinyin">{e(d["pinyin"])}</div>
   <div class="daily-item-en">{e(d["en"])}</div>
   <p>{e(d["tip"])}</p>
+  <p style="margin-top:12px"><a href="/daily/{e(d["date"])}/" style="color:var(--cinnabar);font-weight:600">Show this phrase &amp; how to use it →</a></p>
 </article>'''
 
 # ---------- home ----------
@@ -161,6 +186,8 @@ def build_home():
   <div class="section-head"><h2>Read Before You Go</h2><span class="zh">出行前必读</span><a href="/guides/">All guides →</a></div>
   <div class="guide-grid">{guide_cards}</div>
 </div></section>
+
+{sister_block("See the China you're going to", "镜头里的中国", "Logistics are only half the trip. Frame China tells short, cinematic stories of everyday life here — the steam, the noise, the small details guidebooks skip.")}
 
 <section class="disclaimer"><div class="narrow">
   <p><strong>Plain talk, current facts.</strong> Policies and fees change. Every tool shows when its data was last verified and links to the official source. When in doubt, confirm with the airline or the National Immigration Administration before you fly.</p>
@@ -233,11 +260,16 @@ def tool_body(t):
 </div>'''
     else:
         inner = ""
+    other_tools = "".join(tool_card(x) for x in tools if x["id"] != tid)
+    related_guides = "".join(guide_card(g) for g in guides[:2])
     return f'''<main><div class="wrap">
   <div class="page-head"><div class="tool-big-icon">{e(t["icon"])}</div><h1>{e(t["title"])}</h1><div class="zh">{e(t["title_zh"])}</div><p>{e(t["summary_zh"])}</p></div>
   {inner}
   <div class="source-line">Data last verified {e(t["updated"])} · <a href="{e(t.get("source_url", "#"))}" target="_blank" rel="noopener">{e(t.get("source", "Official source"))}</a></div>
-</div></main>
+</div>
+{related_block(other_tools, related_guides, "Keep sorting your trip")}
+{sister_block("See the China behind the logistics", "镜头里的中国", "Frame China tells short, cinematic stories of everyday life here — what a morning, a meal or a night market actually feels like.")}
+</main>
 <script id="tool-data" type="application/json">{data_json}</script>'''
 
 def build_tool(t):
@@ -248,7 +280,8 @@ def build_tool(t):
         "operatingSystem": "Web browser", "inLanguage": "en",
         "url": BASE + "/tools/" + t["id"] + "/"
     }
-    return page(t["title"], t["summary"], tool_body(t), ld, BASE + "/tools/" + t["id"] + "/")
+    desc = f'{t["summary"]} A practical China travel tool for first-time visitors — {t["title"]}, China Sorted.'
+    return page(t["title"], desc, tool_body(t), ld, BASE + "/tools/" + t["id"] + "/")
 
 # ---------- guides index ----------
 def build_guides_index():
@@ -283,7 +316,17 @@ def build_guide(g):
         "publisher": {"@type": "Organization", "name": site["name_en"]},
         "mainEntityOfPage": BASE + "/guides/" + g["slug"] + "/", "inLanguage": "en"
     }
-    combined = {"@context": "https://schema.org", "@graph": [article_ld, ld]}
+    crumb_ld = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "China Sorted", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "/guides/"},
+            {"@type": "ListItem", "position": 3, "name": g["title"], "item": BASE + "/guides/" + g["slug"] + "/"}
+        ]
+    }
+    combined = {"@context": "https://schema.org", "@graph": [article_ld, ld, crumb_ld]}
+    other_guides = "".join(guide_card(x) for x in guides if x["slug"] != g["slug"])[:20000]
+    related_tools = "".join(tool_card(t) for t in tools[:3])
     body = f'''<main><article>
   <div class="article-header"><div class="narrow">
     <div class="eyebrow">GUIDE · {e(g["read_time"])} MIN READ · UPDATED {e(g.get("updated", g["date"]))}</div>
@@ -297,8 +340,76 @@ def build_guide(g):
     <div class="faq">{faq_items}</div>
     <div class="guide-cta"><div>Ready to sort it out?</div><a class="hero-btn" href="/tools/">Use the tools →</a></div>
   </div></div>
-</article></main>'''
+</article>
+{related_block(related_tools, other_guides, "Related guides & tools")}
+{sister_block("Then see the real China", "镜头里的中国", "Once the logistics are sorted, Frame China shows what everyday life here actually looks like — short cinematic scenes from inside the country.")}
+</main>'''
     return page(g["title"], g["excerpt"], body, combined, BASE + "/guides/" + g["slug"] + "/")
+
+# ---------- individual daily tip ----------
+def build_daily_page(d):
+    date = d["date"]
+    url = BASE + "/daily/" + date + "/"
+    desc = (f'{d["en"]} — {d["zh"]} ({d["pinyin"]}). A practical Chinese phrase for '
+            f'{d["scene"]} in China: when to use it, who to say it to, and what to expect. '
+            f"Today's Sorted, {date}.")
+    article_ld = {
+        "@context": "https://schema.org", "@type": "Article",
+        "headline": d["zh"], "description": desc,
+        "datePublished": date, "dateModified": date,
+        "author": {"@type": "Organization", "name": site["author"]},
+        "publisher": {"@type": "Organization", "name": site["name_en"]},
+        "mainEntityOfPage": url, "inLanguage": "en"
+    }
+    crumb_ld = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "China Sorted", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Daily Tips", "item": BASE + "/daily/"},
+            {"@type": "ListItem", "position": 3, "name": d["zh"], "item": url}
+        ]
+    }
+    ld = {"@context": "https://schema.org", "@graph": [article_ld, crumb_ld]}
+    tip_zh = f'<p style="color:var(--ink-soft);line-height:1.8">{e(d["tip_zh"])}</p>' if d.get("tip_zh") else ""
+    idx = daily.index(d)
+    newer = daily[idx - 1] if idx > 0 else None
+    older = daily[idx + 1] if idx + 1 < len(daily) else None
+    nav_links = []
+    if newer:
+        nav_links.append(f'<a href="/daily/{e(newer["date"])}/">← Newer: {e(newer["zh"])}</a>')
+    if older:
+        nav_links.append(f'<a href="/daily/{e(older["date"])}/">Older: {e(older["zh"])} →</a>')
+    nav_html = '<p style="display:flex;gap:24px;flex-wrap:wrap;margin-top:20px">' + "".join(nav_links) + '</p>' if nav_links else ""
+    related_guides = "".join(guide_card(g) for g in guides[:2])
+    related_tools = "".join(tool_card(t) for t in tools if t["id"] == "phrasebook")
+    body = f'''<main><article>
+  <div class="article-header"><div class="narrow">
+    <div class="eyebrow">TODAY'S SORTED · {e(date)} · {e(d["scene"])} / {e(d["scene_zh"])}</div>
+    <h1>{e(d["zh"])}</h1>
+    <div class="guide-zh-lg">{e(d["pinyin"])}</div>
+    <p class="lead">{e(d["en"])}</p>
+  </div></div>
+  <div class="article-body"><div class="narrow">
+    <div class="daily-feature">
+      <div class="daily-meta">SHOW THIS TO STAFF · 出示给对方看</div>
+      <div class="daily-zh">{e(d["zh"])}</div>
+      <div class="daily-pinyin">{e(d["pinyin"])}</div>
+      <div class="daily-en">{e(d["en"])}</div>
+    </div>
+    <h2>When to use it</h2>
+    <p style="line-height:1.9">{e(d["tip"])}</p>
+    {tip_zh}
+    <p style="line-height:1.9;color:var(--ink-soft)">Show the Chinese line above to the person in front of you — a driver, a cashier or a front desk. The pinyin is there if you want to try saying it yourself.</p>
+    <div class="guide-cta"><div>Need more phrases?</div><a class="hero-btn" href="/tools/phrasebook/">Open the Phrase Card →</a></div>
+    <h2>Other daily tips</h2>
+    {nav_html}
+    <p style="margin-top:16px"><a href="/daily/" style="color:var(--cinnabar);font-weight:600">Browse all daily tips →</a></p>
+  </div></div>
+</article>
+{related_block(related_tools, related_guides, "Plan the rest of the trip")}
+{sister_block("See everyday China", "镜头里的中国", "Frame China tells short cinematic stories of daily life here — the small scenes behind the phrases.")}
+</main>'''
+    return page(d["zh"], desc, body, ld, url)
 
 # ---------- daily archive ----------
 def build_daily_index():
@@ -321,7 +432,7 @@ def build_about():
     <h2>Built for real situations</h2>
     <p>No generic travel advice. Just: can I enter, can I pay, what will it cost, and what do I say to the person in front of me.</p>
     <h2>Part of the In Frame family</h2>
-    <p>China Sorted is the practical companion to Frame China — our editorial window into everyday life in China. Sort the logistics here, then head to Frame China to see what you're going to.</p>
+    <p>China Sorted is the practical companion to <a href="{e(SISTER)}/">Frame China ↗</a> — our editorial window into everyday life in China. Sort the logistics here, then head to Frame China to see what you're going to.</p>
   </div>
 </div></main>'''
     return page("About", intro, body, canonical=BASE + "/about/")
@@ -334,6 +445,8 @@ def build_sitemap():
         urls.append((BASE + "/tools/" + t["id"] + "/", t.get("updated", last), "0.8"))
     for g in guides:
         urls.append((BASE + "/guides/" + g["slug"] + "/", g.get("updated", g["date"]), "0.7"))
+    for d in daily:
+        urls.append((BASE + "/daily/" + d["date"] + "/", d["date"], "0.6"))
     for n in site["nav"]:
         urls.append((BASE + n["href"], last, "0.5"))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -382,6 +495,8 @@ def main():
         write(f'tools/{t["id"]}/index.html', build_tool(t))
     for g in guides:
         write(f'guides/{g["slug"]}/index.html', build_guide(g))
+    for d in daily:
+        write(f'daily/{d["date"]}/index.html', build_daily_page(d))
     write("sitemap.xml", build_sitemap())
     write("robots.txt", build_robots())
     print(f"Built {len(tools)} tools + {len(guides)} guides + {len(daily)} daily tips -> {DIST}")
