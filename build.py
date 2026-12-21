@@ -350,12 +350,15 @@ def build_guide(g):
 def build_daily_page(d):
     date = d["date"]
     url = BASE + "/daily/" + date + "/"
+    # English-led title: keyword-friendly for travellers, and distinct per day.
+    # The Chinese line stays in <h1>, the description and the show-to-staff block.
+    title = f'{d["en"]} — {d["scene"]} in China'
     desc = (f'{d["en"]} — {d["zh"]} ({d["pinyin"]}). A practical Chinese phrase for '
             f'{d["scene"]} in China: when to use it, who to say it to, and what to expect. '
             f"Today's Sorted, {date}.")
     article_ld = {
         "@context": "https://schema.org", "@type": "Article",
-        "headline": d["zh"], "description": desc,
+        "headline": title, "description": desc,
         "datePublished": date, "dateModified": date,
         "author": {"@type": "Organization", "name": site["author"]},
         "publisher": {"@type": "Organization", "name": site["name_en"]},
@@ -409,7 +412,7 @@ def build_daily_page(d):
 {related_block(related_tools, related_guides, "Plan the rest of the trip")}
 {sister_block("See everyday China", "镜头里的中国", "Frame China tells short cinematic stories of daily life here — the small scenes behind the phrases.")}
 </main>'''
-    return page(d["zh"], desc, body, ld, url)
+    return page(title, desc, body, ld, url)
 
 # ---------- daily archive ----------
 def build_daily_index():
