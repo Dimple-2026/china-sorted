@@ -7,3 +7,4 @@
 2026-12-17 | 可以扫码点餐吗？ | At a restaurant | 2026-12-17.json
 2026-12-18 | 我在这里下车，谢谢。 | In a taxi | 2026-12-18.json
 2026-12-21 | 这个可以试穿吗？ | At a clothing shop | 2026-12-21.json
+2026-12-22 | 安检 | At a metro station entrance | 2026-12-22.json
