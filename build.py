@@ -138,9 +138,12 @@ def daily_feature():
   <div class="section-head"><h2>Today's Sorted</h2><span class="zh">今日一句</span><a href="/daily/">All daily tips →</a></div>
   <div class="daily-feature">
     <div class="daily-meta">{e(d["date"])} · {e(d["scene"])} · {e(d["scene_zh"])}</div>
-    <div class="daily-zh">{e(d["zh"])}</div>
-    <div class="daily-pinyin">{e(d["pinyin"])}</div>
-    <div class="daily-en">{e(d["en"])}</div>
+    <div class="daily-en-lead">{e(d["en"])}</div>
+    <div class="daily-show">
+      <div class="daily-show-label">Show this to staff · 给对方看中文</div>
+      <div class="daily-zh">{e(d["zh"])}</div>
+      <div class="daily-pinyin">{e(d["pinyin"])}</div>
+    </div>
     <p class="daily-tip">{e(d["tip"])}</p>
     {tip_zh}
     <p style="margin-top:18px"><a class="hero-btn" href="/daily/{e(d["date"])}/">Show this phrase →</a></p>
@@ -395,14 +398,16 @@ def build_daily_page(d):
   <div class="article-body"><div class="narrow">
     <div class="daily-feature">
       <div class="daily-meta">SHOW THIS TO STAFF · 出示给对方看</div>
-      <div class="daily-zh">{e(d["zh"])}</div>
-      <div class="daily-pinyin">{e(d["pinyin"])}</div>
-      <div class="daily-en">{e(d["en"])}</div>
+      <div class="daily-en-lead">{e(d["en"])}</div>
+      <div class="daily-show">
+        <div class="daily-zh">{e(d["zh"])}</div>
+        <div class="daily-pinyin">{e(d["pinyin"])}</div>
+      </div>
     </div>
     <h2>When to use it</h2>
     <p style="line-height:1.9">{e(d["tip"])}</p>
     {tip_zh}
-    <p style="line-height:1.9;color:var(--ink-soft)">Show the Chinese line above to the person in front of you — a driver, a cashier or a front desk. The pinyin is there if you want to try saying it yourself.</p>
+    <p style="line-height:1.9;color:var(--ink-soft)">Show the Chinese text in the box above to the person in front of you — a driver, a cashier or a front desk. The pinyin is there if you want to try saying it yourself.</p>
     <div class="guide-cta"><div>Need more phrases?</div><a class="hero-btn" href="/tools/phrasebook/">Open the Phrase Card →</a></div>
     <h2>Other daily tips</h2>
     {nav_html}
