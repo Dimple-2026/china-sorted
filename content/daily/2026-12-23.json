@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-23",
+  "form": "dialogue",
+  "scene": "At the hotel front desk",
+  "scene_zh": "酒店前台办理入住",
+  "zh": "我有预订，这是我的护照。｜前台：好的，请稍等，我查一下订单。",
+  "pinyin": "Wǒ yǒu yùdìng, zhè shì wǒ de hùzhào. ｜ Qiántái: Hǎo de, qǐng shāo děng, wǒ chá yíxià dìngdān.",
+  "en": "I have a reservation, here's my passport. / Front desk: one moment, I'll find your booking.",
+  "tip": "At the hotel front desk, say the first line and put your passport on the counter; the second line is what you'll hear back. While they look up the booking they may slide over a registration form (登记表) to sign, or ask you to confirm your name and how many nights — point to the details on your booking confirmation if that's easier, then take back your passport and the room card. If they say 「请稍等」 or 「请填一下登记表」, nothing has gone wrong: just wait, or fill in the form.",
+  "tip_zh": "到酒店前台说第一句、顺手把护照递过去，第二句就是对方会回你的话。听到「请稍等」或「请填一下登记表」别慌，等一下或填个表，最后拿回护照和房卡就行。"
+}
