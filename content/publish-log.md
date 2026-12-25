@@ -10,3 +10,4 @@
 2026-12-22 | 安检 | At a metro station entrance | 2026-12-22.json
 2026-12-23 | 我有预订，这是我的护照。｜前台：好的，请稍等，我查一下订单。 | At the hotel front desk | 2026-12-23.json
 2026-12-24 | 我从昨天开始发烧、咳嗽，嗓子也疼。｜我没有药物过敏。｜请帮我推荐常用的非处方药，谢谢。 | At a pharmacy | 2026-12-24.json
+2026-12-25 | 请问，附近有洗手间吗？ | Asking for a public restroom | 2026-12-25.json
