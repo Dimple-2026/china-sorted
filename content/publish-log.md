@@ -12,3 +12,4 @@
 2026-12-24 | 我从昨天开始发烧、咳嗽，嗓子也疼。｜我没有药物过敏。｜请帮我推荐常用的非处方药，谢谢。 | At a pharmacy | 2026-12-24.json
 2026-12-25 | 请问，附近有洗手间吗？ | Asking for a public restroom | 2026-12-25.json
 2026-12-26 | 售票处 | At a scenic spot ticket window | 2026-12-26.json
+2026-12-27 | 你好，这儿有 Wi-Fi 吗？｜店员：有的，密码贴在墙上。 | Asking for Wi-Fi at a café | 2026-12-27.json

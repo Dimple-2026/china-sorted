@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-27",
+  "form": "dialogue",
+  "scene": "Asking for Wi-Fi at a café",
+  "scene_zh": "在咖啡馆问 Wi-Fi",
+  "zh": "你好，这儿有 Wi-Fi 吗？｜店员：有的，密码贴在墙上。",
+  "pinyin": "Nǐ hǎo, zhèr yǒu Wi-Fi ma? ｜ Diànyuán: Yǒu de, mìmǎ tiē zài qiáng shàng.",
+  "en": "Hi, do you have Wi-Fi here? / Staff: Yes, the password is posted on the wall.",
+  "tip": "In a café, a small restaurant or a hotel lobby, ask the person at the counter the first line; the second is what you'll usually hear back. They may point to a little sign near the cashier, say the network name out loud, or tell you the password is printed on your receipt (小票), so look where they point, pick the network with the shop's name, and type it in. If a login page opens asking for a phone number and a text-message code, that's a common way public networks here verify users — ask the staff to help with it, or just stay on your own mobile data.",
+  "tip_zh": "在咖啡馆、小餐馆或酒店大堂跟柜台店员问第一句，第二句就是对方常回的话。他多半会指收银台旁的小牌子、报一下网络名，或者说密码印在点单小票上，照着他指的看、连上同名网络输进去就行；要是跳出要手机号收验证码的页面，那是这边公共网络常见的登录方式，可以请店员帮忙，或者干脆用自己的流量。"
+}
