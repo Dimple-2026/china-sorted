@@ -13,3 +13,4 @@
 2026-12-25 | 请问，附近有洗手间吗？ | Asking for a public restroom | 2026-12-25.json
 2026-12-26 | 售票处 | At a scenic spot ticket window | 2026-12-26.json
 2026-12-27 | 你好，这儿有 Wi-Fi 吗？｜店员：有的，密码贴在墙上。 | Asking for Wi-Fi at a café | 2026-12-27.json
+2026-12-28 | 这件是在你们店里买的，尺寸不合适，想换大一号。｜小票和吊牌都还在，没有穿过。｜如果不能换，可以退款吗？谢谢。 | At a shop exchange counter | 2026-12-28.json

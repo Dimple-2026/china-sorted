@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-28",
+  "form": "card",
+  "scene": "At a shop exchange counter",
+  "scene_zh": "在商店退换货柜台",
+  "zh": "这件是在你们店里买的，尺寸不合适，想换大一号。｜小票和吊牌都还在，没有穿过。｜如果不能换，可以退款吗？谢谢。",
+  "pinyin": "Zhè jiàn shì zài nǐmen diàn lǐ mǎi de, chǐcùn bù héshì, xiǎng huàn dà yí hào. ｜ Xiǎopiào hé diàopái dōu hái zài, méiyǒu chuān guò. ｜ Rúguǒ bù néng huàn, kěyǐ tuìkuǎn ma? Xièxie.",
+  "en": "I bought this here but the size doesn't fit, and I'd like to exchange it for one size up. The receipt and tag are still with it and it hasn't been worn. If an exchange isn't possible, could I get a refund instead?",
+  "tip": "At the 收银台 (checkout) or the service desk of a clothing or department store, hand over the whole card together with the item and your receipt. Staff will usually check the tag and receipt first, then bring out another size or colour, write an exchange slip, or point you to a separate 退换货 counter; if they say 「只能换，不能退」, that's this shop's own rule, so ask them to show you what's actually available rather than assuming a policy. Take the new receipt and check the size before you leave the counter.",
+  "tip_zh": "在服装店、商场的收银台或服务台，把整段中文连同衣服和小票一起递过去，店员会先看吊牌和小票，再拿别的尺码或颜色、开换货单，或者指你去「退换货」柜台；听到「只能换，不能退」是这家店自己的规定，就让他把能选的给你看。走之前记得拿新小票、当场核一下尺码。"
+}
