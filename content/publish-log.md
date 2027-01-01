@@ -16,3 +16,4 @@
 2026-12-28 | 这件是在你们店里买的，尺寸不合适，想换大一号。｜小票和吊牌都还在，没有穿过。｜如果不能换，可以退款吗？谢谢。 | At a shop exchange counter | 2026-12-28.json
 2026-12-29 | 不好意思，这是我的座位。 | On a high-speed train | 2026-12-29.json
 2026-12-31 | 登机口 | Finding your boarding gate | 2026-12-31.json
+2027-01-01 | 我想把美元换成人民币。｜柜员：好的，请先取号，填一下单子。 | At a currency exchange counter | 2027-01-01.json
